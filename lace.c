@@ -3,8 +3,17 @@
  */
 
 #include <gb/gb.h>
+#include <gb/cgb.h>
+#include <stdint.h>
 
-unsigned char splashTiles[] = {
+/* A monochrome ROM must not access CGB registers, even on a CGB. */
+#ifdef OLACE_DMG_ONLY
+#define IS_CGB 0
+#else
+#define IS_CGB (_cpu == CGB_TYPE)
+#endif
+
+const uint8_t splashTiles[] = {
   // Tile 0
   0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,
   0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x01,0x00,0x07,0x00,0x0F,
@@ -163,7 +172,7 @@ unsigned char splashTiles[] = {
 #define splashTilesS0P7C3 32767
 // End include file
 
-UWORD splashPalette[]=
+const uint16_t splashPalette[]=
 {
   splashTilesS0P0C0,
   splashTilesS0P0C1,
@@ -202,7 +211,7 @@ UWORD splashPalette[]=
 // Map data - Graphics Studio
 
 
-unsigned char splashMap[]=
+const uint8_t splashMap[]=
 {0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,
  0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,
  0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,
@@ -227,7 +236,7 @@ unsigned char splashMap[]=
  0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,
  0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00};
 
-unsigned char splashAttr[]=
+const uint8_t splashAttr[]=
 {0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,
  0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,
  0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,
@@ -252,14 +261,14 @@ unsigned char splashAttr[]=
  0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,
  0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00};
 
-unsigned char stdAttr[]=
+const uint8_t stdAttr[]=
 {
   0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,
   0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
   };
 
 
-unsigned char std_data[] = {
+const uint8_t std_data[] = {
 
   /* Basic tiles (0xFC to 0xFF) */
   0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,
@@ -268,7 +277,7 @@ unsigned char std_data[] = {
   0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
   };
 
-unsigned char std_data2[] = {
+const uint8_t std_data2[] = {
 
   /* Basic tiles (0xFC to 0xFF) */
   0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,
@@ -277,7 +286,7 @@ unsigned char std_data2[] = {
   0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
   };
 
-unsigned char frame_data[] = {
+const uint8_t frame_data[] = {
   // Tile 0
   0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,
   0xFF,0xFF,0x80,0x80,0x80,0x80,0x80,0x80,0x80,0x80,0x80,0x80,0x80,0x80,0x80,0x80,
@@ -355,21 +364,21 @@ unsigned char frame_data[] = {
   0x40,0x40,0x20,0x20,0x10,0x10,0x2F,0x2F,0x54,0x54,0xFE,0xFE,0x20,0x20,0x20,0x20,
 };
 
-unsigned char bkg_tiles[] = {
+const uint8_t bkg_tiles[] = {
   0x80
   };
 
 /*
  */
 
-unsigned char frame_tiles[] = {
+const uint8_t frame_tiles[] = {
   0x81,0x82,0x82,0x82,0x82,0x82,0x82,0x82,0x82,0x82,0x82,0x82,0x82,0x83,0x88,0xA3,
   0x80,0x80,0x80,0x80,0x80,0x8A,0x8B,0x8C,0x80,0x80,0x80,0x84,0x88,0x80,0x80,0xA3,
   0x80,0x80,0x80,0x80,0x80,0x80,0x80,0x80,0x80,0x84,0x88,0xA3,0x80,0x80,0x80,0x80,
   0x89,0x8A,0x8B,0x8C,0x80,0x80,0x80,0x84,0x87,0x86,0x86,0x86,0x86,0x86,0x86,0x86,
   0x86,0x86,0x86,0x86,0x86,0x85};
 
-UWORD palettes1[]={
+const uint16_t palettes1[]={
   RGB(0x00,0x00,0x00),
   RGB(0x0c,0x0c,0x0c),
   RGB(0x18,0x18,0x18),
@@ -403,7 +412,7 @@ UWORD palettes1[]={
   RGB(0x0c,0x04,0x00),
   RGB(0x00,0x00,0x00),
 };
-UWORD palettes2[]={
+const uint16_t palettes2[]={
   RGB(0x1f,0x1f,0x1f),
   RGB(0x00,0x08,0x1f),
   RGB(0x00,0x1f,0x08),
@@ -448,26 +457,39 @@ UWORD palettes2[]={
 #define FADESTEP  0x10                  /* Nb steps for the fading effect */
 #define STARTFADE (0x06*FADESTEP)       /* Initial value for the fading effect */
 
-UBYTE time;         /* Global "time" value (counter) */
-UBYTE color;        /* Current color for fading effect */
-UBYTE sframe;       /* Current frame of the sprite */
+uint8_t time;         /* Global "time" value (counter) */
+uint8_t color;        /* Current color for fading effect */
+uint8_t sframe;       /* Current frame of the sprite */
 struct item_coords
 {
-  UBYTE type;
-  UBYTE sprite;
-  UBYTE ind;
-  UWORD pos_x, pos_y; /* Sprite position (fixed point) */
-  signed long speed_x, speed_y;   /* Sprite speed (fixed point) */
+  uint8_t type;
+  uint8_t sprite;
+  uint8_t ind;
+  uint16_t pos_x, pos_y; /* Sprite position (fixed point) */
+  int32_t speed_x, speed_y;   /* Sprite speed (fixed point) */
 } ship, enemies[30], myshots[4], theirshots[4], explosions[6];
-
-void fade();
-void scroll();
-void place_sprite();
 
 int scnt;
 
+/* Use the CGB palette order on DMG too: black backdrop, bright outlines. */
+static void set_game_palette(uint8_t mapping)
+{
+#ifndef OLACE_DMG_ONLY
+  if (IS_CGB)
+    {
+      uint8_t i;
+      uint16_t palette[4];
+      for (i = 0; i != 4; ++i)
+        palette[i] = palettes1[(mapping >> (i * 2)) & 3];
+      set_bkg_palette(0, 1, palette);
+    }
+  else
+#endif
+    BGP_REG = mapping ^ 0xFFU;
+}
+
 /* Fade the screen (off and on) */
-void fade()
+void fade(void)
 {
   if(color == 0)
     return;
@@ -475,17 +497,17 @@ void fade()
     {
     case STARTFADE:
     case STARTFADE-4*FADESTEP:
-      BGP_REG = 0xF9U;
+      set_game_palette(0xF9U);
       break;
     case STARTFADE-FADESTEP:
     case STARTFADE-3*FADESTEP:
-      BGP_REG = 0xFEU;
+      set_game_palette(0xFEU);
       break;
     case STARTFADE-2*FADESTEP:
-      BGP_REG = 0xFFU;
+      set_game_palette(0xFFU);
       break;
     case STARTFADE-5*FADESTEP:
-      BGP_REG = 0xE4U;
+      set_game_palette(0xE4U);
       break;
     }
   color--;
@@ -500,16 +522,16 @@ void fade()
 #define MAXSPEED 210L
 
 
-/* Scroll the background, the window and the sprite */
-void move_ship()
+/* Move the ship, reflecting and halving velocity at arena walls. */
+void move_ship(void)
 {
   int done_x=0, done_y=0;
-  signed long old_x, new_x, old_y, new_y;
+  int32_t old_x, new_x, old_y, new_y;
 
-  old_x=(((signed long)ship.pos_x) >> FP)  - 8L;
-  old_y=(((signed long)ship.pos_y) >> FP) - 16L;
-  new_x=(((signed long)ship.pos_x + ship.speed_x) >> FP) - 8L;
-  new_y=(((signed long)ship.pos_y + ship.speed_y) >> FP) - 16L;
+  old_x=(((int32_t)ship.pos_x) >> FP)  - 8L;
+  old_y=(((int32_t)ship.pos_y) >> FP) - 16L;
+  new_x=(((int32_t)ship.pos_x + ship.speed_x) >> FP) - 8L;
+  new_y=(((int32_t)ship.pos_y + ship.speed_y) >> FP) - 16L;
 
   if (new_x < 0L)
     {
@@ -541,7 +563,7 @@ void move_ship()
       ship.speed_y >>= 1;
     }
 
-  if (((old_y + SPRITEHEIGHT) < MINWINY) &&
+  if (((old_y + SPRITEHEIGHT) <= MINWINY) &&
       ((new_y + SPRITEHEIGHT) >= MINWINY) &&
       ((new_x + SPRITEWIDTH) >= MINWINX) &&
       (new_x <= MAXWINX))
@@ -550,7 +572,7 @@ void move_ship()
       ship.speed_y >>= 1;
     }
 
-  if (((old_x + SPRITEWIDTH) < MINWINX) &&
+  if (((old_x + SPRITEWIDTH) <= MINWINX) &&
       ((new_x + SPRITEWIDTH) >= MINWINX) &&
       ((new_y + SPRITEHEIGHT) >= MINWINY) &&
       (new_y <= MAXWINY))
@@ -559,7 +581,7 @@ void move_ship()
       ship.speed_x >>= 1;
     }
 
-  if ((old_y > MAXWINY) &&
+  if ((old_y >= MAXWINY) &&
       (new_y <= MAXWINY) &&
       ((new_x + SPRITEWIDTH) >= MINWINX) &&
       (new_x <= MAXWINX))
@@ -568,7 +590,7 @@ void move_ship()
       ship.speed_y >>= 1;
     }
 
-  if ((old_x > MAXWINX) &&
+  if ((old_x >= MAXWINX) &&
       (new_x <= MAXWINX) &&
       ((new_y + SPRITEHEIGHT) >= MINWINY) &&
       (new_y <= MAXWINY))
@@ -585,13 +607,13 @@ void move_ship()
   move_sprite(0, (ship.pos_x >> FP), (ship.pos_y >> FP));
 }
 
-UBYTE startframes[]={0,59,61,63,55};
-UBYTE endframes[]={0,60,62,65,58};
+const uint8_t startframes[]={0,59,61,63,55};
+const uint8_t endframes[]={0,60,62,65,58};
 
-void move_enemies()
+void move_enemies(void)
 {
   int done_x, done_y;
-  signed long old_x, new_x, old_y, new_y, dx,dy;
+  int32_t old_x, new_x, old_y, new_y, dx,dy;
   int i;
 
   for (i=0;i<30;i++)
@@ -609,10 +631,10 @@ void move_enemies()
 	  }
 	
 	done_x=done_y=0;
-	old_x=(((signed long)enemies[i].pos_x) >> FP)  - 8L;
-	old_y=(((signed long)enemies[i].pos_y) >> FP) - 16L;
-	new_x=(((signed long)enemies[i].pos_x + enemies[i].speed_x) >> FP) - 8L;
-	new_y=(((signed long)enemies[i].pos_y + enemies[i].speed_y) >> FP) - 16L;
+	old_x=(((int32_t)enemies[i].pos_x) >> FP)  - 8L;
+	old_y=(((int32_t)enemies[i].pos_y) >> FP) - 16L;
+	new_x=(((int32_t)enemies[i].pos_x + enemies[i].speed_x) >> FP) - 8L;
+	new_y=(((int32_t)enemies[i].pos_y + enemies[i].speed_y) >> FP) - 16L;
 
 	if (new_x < 0L)
 	  {
@@ -644,7 +666,7 @@ void move_enemies()
 	    enemies[i].speed_y >>= 1;
 	  }
 
-	if (((old_y + SPRITEHEIGHT) < MINWINY) &&
+	if (((old_y + SPRITEHEIGHT) <= MINWINY) &&
 	    ((new_y + SPRITEHEIGHT) >= MINWINY) &&
 	    ((new_x + SPRITEWIDTH) >= MINWINX) &&
 	    (new_x <= MAXWINX))
@@ -653,7 +675,7 @@ void move_enemies()
 	    enemies[i].speed_y >>= 1;
 	  }
 
-	if (((old_x + SPRITEWIDTH) < MINWINX) &&
+	if (((old_x + SPRITEWIDTH) <= MINWINX) &&
 	    ((new_x + SPRITEWIDTH) >= MINWINX) &&
 	    ((new_y + SPRITEHEIGHT) >= MINWINY) &&
 	    (new_y <= MAXWINY))
@@ -662,7 +684,7 @@ void move_enemies()
 	    enemies[i].speed_x >>= 1;
 	  }
 
-	if ((old_y > MAXWINY) &&
+	if ((old_y >= MAXWINY) &&
 	    (new_y <= MAXWINY) &&
 	    ((new_x + SPRITEWIDTH) >= MINWINX) &&
 	    (new_x <= MAXWINX))
@@ -671,7 +693,7 @@ void move_enemies()
 	    enemies[i].speed_y >>= 1;
 	  }
 
-	if ((old_x > MAXWINX) &&
+	if ((old_x >= MAXWINX) &&
 	    (new_x <= MAXWINX) &&
 	    ((new_y + SPRITEHEIGHT) >= MINWINY) &&
 	    (new_y <= MAXWINY))
@@ -688,10 +710,10 @@ void move_enemies()
 	move_sprite(enemies[i].sprite, (enemies[i].pos_x >> FP), (enemies[i].pos_y >> FP));
 	if (enemies[i].type==3)
 	  {
-	    old_x=(((signed long)ship.pos_x) >> FP)  - 8L;
-	    old_y=(((signed long)ship.pos_y) >> FP) - 16L;
-	    dx=(signed long)old_x-new_x; // relative to FRIENDLY SHIP
-	    dy=(signed long)old_y-new_y;
+	    old_x=(((int32_t)ship.pos_x) >> FP)  - 8L;
+	    old_y=(((int32_t)ship.pos_y) >> FP) - 16L;
+	    dx=(int32_t)old_x-new_x; // relative to FRIENDLY SHIP
+	    dy=(int32_t)old_y-new_y;
 	    enemies[i].speed_x+=(dx>>6);
 	    enemies[i].speed_y+=(dy>>6);
 	    
@@ -699,17 +721,16 @@ void move_enemies()
       }
 }
 
-long rockx[]={0,   5,   8,  11, 12, 11, 8, 5,  0,  -5, -8, -11, -12, -11, -8, -5,  0};
-long rocky[]={-12, -11, -8, -5, 0,  5,  8, 11, 12, 11, 8,  5,   0,   -5,  -8, -11, -12};
+const int32_t rockx[]={0,   5,   8,  11, 12, 11, 8, 5,  0,  -5, -8, -11, -12, -11, -8, -5,  0};
+const int32_t rocky[]={-12, -11, -8, -5, 0,  5,  8, 11, 12, 11, 8,  5,   0,   -5,  -8, -11, -12};
 
-#define sign_l(x) (((x) > 0)?1:0 - ((x) < 0)?1:0)
+#define sign_l(x) (((x) > 0L) - ((x) < 0L))
 #define abs_l(x) (((x) > 0)?(x):(0 -(x)))
 
-void main()
+void main(void)
 {
-  UBYTE i, j, lc=0, rc=0;
-  UWORD sc=1024;
-  long sdir=12;
+  uint8_t i, j, lc=0, rc=0;
+  uint8_t sdir=12;
 
   disable_interrupts();
   DISPLAY_OFF;
@@ -725,13 +746,30 @@ void main()
    * BG         = On
    */
 
-  BGP_REG = OBP0_REG = OBP1_REG = 0xE4U;
-  set_bkg_palette(0, 8, splashPalette);
+  BGP_REG = OBP0_REG = OBP1_REG = 0x1BU;
+#ifndef OLACE_DMG_ONLY
+  if (IS_CGB)
+    set_bkg_palette(0, 8, splashPalette);
+#endif
   set_bkg_data(0, 88, splashTiles);
-  VBK_REG=1;
-  set_bkg_tiles(0, 0, 20, 18, splashAttr);
-  VBK_REG=0;
+#ifndef OLACE_DMG_ONLY
+  if (IS_CGB)
+    {
+      VBK_REG=1;
+      set_bkg_tiles(0, 0, 20, 18, splashAttr);
+      VBK_REG=0;
+    }
+#endif
   set_bkg_tiles(0, 0, 20, 18, splashMap);
+  if (!IS_CGB)
+    {
+      /* DMG has no BG tile flips. Pre-flip splash tile 64 for cell (9,12). */
+      static const uint8_t mirrored_tile[] = {
+        0,0,0,0,0,0,0,0,0,0,0,0,0x80,0x80,0x40,0x40
+      };
+      set_bkg_data(88, 1, mirrored_tile);
+      set_bkg_tile_xy(9, 12, 88);
+    }
 
   SCX_REG = 0;
   SCY_REG = 0;
@@ -740,11 +778,13 @@ void main()
 
   while (1)
     {
+      vsync();
       i = joypad();
       if (i&J_START)
 	break;
     }
-  while (joypad()&J_START);
+  while (joypad()&J_START)
+    vsync();
   /* Set palettes */
 
   disable_interrupts();
@@ -752,14 +792,17 @@ void main()
 
   LCDC_REG = 0x43;
 
-  VBK_REG=1;
-  for (i=0; i<32; i++)
-    set_bkg_tiles(0, i, 32, 1, stdAttr);
-
-  VBK_REG=0;
-
-  set_bkg_palette(0,8,palettes1);
-  set_sprite_palette(0,8,palettes1);
+#ifndef OLACE_DMG_ONLY
+  if (IS_CGB)
+    {
+      VBK_REG=1;
+      for (i=0; i<32; i++)
+        set_bkg_tiles(0, i, 32, 1, stdAttr);
+      VBK_REG=0;
+      set_bkg_palette(0,8,palettes1);
+      set_sprite_palette(0,8,palettes1);
+    }
+#endif
 
   /* Initialize the background */
   set_bkg_data(0xFC, 0x04, std_data);
@@ -776,7 +819,6 @@ void main()
   SCX_REG = 0;
   SCY_REG = 0;
 
-  VBK_REG=0;
   set_bkg_tiles(MINWINX/8, MINWINY/8, 14, 5, frame_tiles);
 
   /* Initialize the sprite */
@@ -808,7 +850,7 @@ void main()
 
   while(1)
     {
-      wait_vbl_done();
+      vsync();
       time++;
       fade();
       move_ship();
@@ -820,11 +862,10 @@ void main()
 	{
 	  ship.speed_y += rocky[sdir];
 	  ship.speed_x += rockx[sdir];
-	  sc=1024;
 	}
-      else if (--sc)
+      else
 	{
-	  sc=1024;
+          /* The old --sc/reset branch already applied drag every idle frame. */
 	  if (abs_l(ship.speed_x) > MAXMARCH) {
 	    ship.speed_x -= sign_l(ship.speed_x);
 	  }
